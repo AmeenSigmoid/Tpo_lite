@@ -44,3 +44,9 @@ npm run build        # assembles dist/ for deployment
 
 `.github/workflows/ci-cd.yml` runs on every push and pull request: static checks, then the
 Playwright suite. On `main`, a passing run builds `dist/` and deploys it to **GitHub Pages**.
+
+### Vercel
+
+`vercel.json` holds the build settings (`npm run build`, output `dist/`), so importing the repo in
+Vercel (Add New → Project) needs no manual configuration. Vercel then deploys `main` to production
+and gives every pull request a preview URL.
