@@ -1,0 +1,107 @@
+/* TPO Lite — shared styles. Page-specific layout lives inline in each page's view template. */
+
+:root {
+  --ink: #14172B;
+  --ink-2: #555A73;
+  --ink-3: #8A8FA8;
+  --ground: #F5F6FA;
+  --surface: #FFFFFF;
+  --line: #E3E5EE;
+  --line-strong: #CDD0DD;
+  --accent: #2E2EC9;
+  --accent-ink: #1F1F8F;
+  --accent-soft: #EEF0FF;
+  --header: #14172B;
+  --header-ink: #C9CCE0;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { min-height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); }
+a:hover { color: var(--accent-ink); }
+select { font: inherit; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ── Top bar ── */
+.topbar {
+  background: var(--header);
+  color: #FFFFFF;
+  padding: 0 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  min-height: 60px;
+}
+.brand { font-weight: 700; font-size: 16px; letter-spacing: 0.2px; color: #FFFFFF; text-decoration: none; }
+.brand:hover { color: #FFFFFF; }
+.region-pill {
+  font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+  background: var(--accent); color: #FFFFFF; letter-spacing: 0.4px;
+}
+.topbar-right {
+  margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 16px;
+  font-size: 13px; color: var(--header-ink);
+}
+.avatar {
+  width: 32px; height: 32px; border-radius: 50%; background: #3B3F55; color: #FFFFFF;
+  display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
+}
+.signout { color: #FFFFFF; font-weight: 600; text-decoration: none; }
+.signout:hover { color: #FFFFFF; text-decoration: underline; }
+
+/* ── Body: sidebar + content ── */
+.app-body { display: flex; flex-wrap: wrap; align-items: stretch; min-height: calc(100vh - 60px); }
+
+.sidebar {
+  flex: 1 1 220px;
+  max-width: 248px;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.side-heading {
+  display: flex; align-items: center; gap: 8px; padding: 0 10px 8px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-2);
+}
+.side-nav { display: flex; flex-direction: column; gap: 2px; }
+.side-link {
+  display: block; padding: 10px 12px 10px 34px; border-radius: 8px;
+  color: var(--ink); font-size: 14px; font-weight: 500; text-decoration: none;
+}
+.side-link:hover { background: var(--ground); color: var(--ink); }
+.side-link[aria-current="page"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+.region-card {
+  margin-top: auto; background: var(--ground); border-radius: 10px; padding: 12px;
+  font-size: 13px; display: flex; flex-direction: column; gap: 4px;
+}
+.region-card a { font-weight: 600; }
+.muted { color: var(--ink-2); }
+
+.app-content { flex: 999 1 560px; min-width: 0; }
+
+/* At phone widths the sidebar becomes a full-width band above the content. */
+@media (max-width: 720px) {
+  .sidebar { max-width: none; border-right: none; border-bottom: 1px solid var(--line); }
+  .app-body { min-height: 0; }
+}
+
+/* ── Shared data table ── */
+.t { border-collapse: separate; border-spacing: 0; overflow: clip; }
+.t th, .t td { border-bottom: 1px solid #E6E8F0; padding: 9px 10px; text-align: left; }
+.t tbody tr:last-child td, .t tbody tr:last-child th { border-bottom: none; }

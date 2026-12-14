@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recommendations · Plan breakdown · TPO Lite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="app" data-page="rec-breakdown" data-status="Optimiser run: [DATE]"></div>
+<template id="view">
+<main style="max-width: 1376px; margin: 0 auto; padding: 24px 32px 48px; display: flex; flex-direction: column; gap: 18px">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div>
+        <h1 style="margin: 0; font-size: 26px; font-weight: 700">Plan breakdown</h1>
+        <p style="margin: 6px 0 0; font-size: 14px; color: #555A73">Retailer A · Malaysia · Jul 2027 – Jun 2028 · what the optimiser changed, by action and PPG</p>
+      </div>
+      <div role="group" aria-label="Currency" style="display: flex; gap: 2px; padding: 3px; background: #FFFFFF; border: 1px solid #CDD0DD; border-radius: 10px">
+        <button type="button" aria-pressed="{{localOn}}" data-on-click="{{pickLocal}}" style="{{localStyle}}">Local (MYR)</button>
+        <button type="button" aria-pressed="{{usdOn}}" data-on-click="{{pickUsd}}" style="{{usdStyle}}">USD</button>
+      </div>
+    </div>
+
+    <section aria-label="Actions" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px">
+      <template data-for="tabs" data-as="tb">
+        <button type="button" aria-pressed="{{tb.on}}" data-on-click="{{tb.pick}}" style="{{tb.style}}">
+          <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #14172B"><span style="{{tb.dot}}"></span>{{tb.name}}</span>
+          <span style="{{tb.valueStyle}}">{{tb.value}}</span>
+          <span style="font-size: 12px; color: #555A73">{{tb.sub}}</span>
+        </button>
+      </template>
+    </section>
+
+    <section aria-label="Selected action" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: flex-start">
+        <div style="max-width: 640px">
+          <h2 style="margin: 0; font-size: 18px; font-weight: 700">{{sel.name}}</h2>
+          <p style="margin: 6px 0 0; font-size: 14px; color: #555A73; line-height: 1.45">{{sel.desc}}</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <div style="background: #F5F6FA; border-radius: 10px; padding: 10px 14px; min-width: 110px"><div style="font-size: 12px; color: #555A73; font-weight: 600">Events</div><div style="font-size: 20px; font-weight: 700">{{sel.events}}</div></div>
+          <div style="background: #F5F6FA; border-radius: 10px; padding: 10px 14px; min-width: 130px"><div style="font-size: 12px; color: #555A73; font-weight: 600">iNTS Δ</div><div style="{{sel.intsStyle}}">{{sel.ints}}</div></div>
+          <div style="background: #F5F6FA; border-radius: 10px; padding: 10px 14px; min-width: 130px"><div style="font-size: 12px; color: #555A73; font-weight: 600">Trade Δ</div><div style="font-size: 20px; font-weight: 700">{{sel.trade}}</div></div>
+          <div style="background: #F5F6FA; border-radius: 10px; padding: 10px 14px; min-width: 130px"><div style="font-size: 12px; color: #555A73; font-weight: 600">Share of gross gain</div><div style="font-size: 20px; font-weight: 700">{{sel.share}}</div></div>
+        </div>
+      </div>
+      <template data-if="sel.hasCo">
+        <div style="font-size: 13px; color: #3B3F55; background: #EEF0FF; border-radius: 8px; padding: 8px 12px">{{sel.co}}</div>
+      </template>
+      <div style="overflow-x: auto">
+        <table class="t" style="width: 100%; min-width: 1000px; font-size: 13px">
+          <thead><tr>
+            <th scope="col" style="width: 8%; background: #F5F6FA; font-weight: 600; color: #555A73">PPG</th>
+            <th scope="col" style="width: 10%; background: #F5F6FA; font-weight: 600; color: #555A73">Brand</th>
+            <th scope="col" style="width: 7%; background: #F5F6FA; font-weight: 600; color: #555A73; text-align: right">Events</th>
+            <th scope="col" style="width: 12%; background: #F5F6FA; font-weight: 600; color: #555A73">Discount depth</th>
+            <th scope="col" style="width: 10%; background: #F5F6FA; font-weight: 600; color: #555A73">Duration Δ</th>
+            <th scope="col" style="width: 10%; background: #F5F6FA; font-weight: 600; color: #555A73">Timing Δ</th>
+            <th scope="col" style="width: 22%; background: #F5F6FA; font-weight: 600; color: #555A73">iNTS Δ</th>
+            <th scope="col" style="width: 11%; background: #F5F6FA; font-weight: 600; color: #555A73; text-align: right">Trade Δ</th>
+            <th scope="col" style="width: 10%; background: #F5F6FA; font-weight: 600; color: #555A73">Events</th>
+          </tr></thead>
+          <tbody>
+            <template data-for="sel.rows" data-as="r">
+              <tr>
+                <th scope="row">{{r.id}}</th><td>{{r.brand}}</td><td style="text-align: right">{{r.ev}}</td><td>{{r.depth}}</td><td>{{r.dur}}</td><td>{{r.time}}</td>
+                <td><div style="display: flex; align-items: center; gap: 8px"><div style="flex: 1; height: 10px; display: flex"><div style="flex: 1; display: flex; justify-content: flex-end; border-right: 1px solid #B9BDCC"><div style="{{r.neg}}"></div></div><div style="flex: 1; display: flex"><div style="{{r.pos}}"></div></div></div><span style="{{r.intsStyle}}">{{r.ints}}</span></div></td>
+                <td style="text-align: right">{{r.trade}}</td>
+                <td><a href="rec-events.html" style="font-weight: 600; font-size: 13px">View events</a></td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-label="Promo frequency" style="display: flex; flex-wrap: wrap; gap: 12px">
+      <div style="flex: 3 1 620px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 700">Weeks on promo by PPG</h2>
+          <span style="font-size: 12px; color: #555A73">How often each PPG is on promotion · not the length of a single event</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <template data-for="freq" data-as="f">
+            <div style="display: grid; grid-template-columns: 64px minmax(0, 1fr) 84px; gap: 10px; align-items: center; font-size: 13px">
+              <strong>{{f.id}}</strong>
+              <div style="position: relative; height: 22px; display: flex; flex-direction: column; gap: 2px; justify-content: center">
+                <div style="{{f.curBar}}"></div>
+                <div style="{{f.newBar}}"></div>
+                <div style="position: absolute; top: -2px; bottom: -2px; left: 61.5%; border-left: 2px dashed #C2452F"></div>
+              </div>
+              <span style="text-align: right"><span style="color: #555A73">{{f.cur}}</span> → <strong>32</strong> <span style="color: #1F7A55; font-weight: 600">{{f.delta}}</span></span>
+            </div>
+          </template>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: #555A73; padding-top: 4px">
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 8px; border-radius: 2px; background: #A9B4E6"></span>Current weeks</span>
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 8px; border-radius: 2px; background: #2E2EC9"></span>Optimised weeks</span>
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 0; height: 12px; border-left: 2px dashed #C2452F"></span>32-week limit (of 52)</span>
+        </div>
+      </div>
+      <div style="flex: 2 1 380px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700">How the plan changes shape</h2>
+        <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.45">
+          <li>Weeks on promo rise from 230 to 320; every PPG reaches the 32-week limit, so the limit is binding.</li>
+          <li>The biggest frequency jumps are PPG9 (+23), PPG8 (+22) and PPG7 (+20), which were lightly promoted before.</li>
+          <li>On retained events the plan goes shallower and longer: 86 events lose depth, 43 gain it.</li>
+          <li>74 of 137 retained events shift start week, by 1.6 weeks on average; only 3 are moved with no other change.</li>
+        </ul>
+        <p style="margin: 0; font-size: 12px; color: #555A73">Each event's gain is credited to its main action, so the tabs above are not a clean lever-by-lever split.</p>
+      </div>
+    </section>
+  </main>
+</template>
+<script src="assets/js/view.js"></script>
+<script src="assets/js/shell.js"></script>
+<script src="assets/js/pages/rec-breakdown.js"></script>
+</body>
+</html>

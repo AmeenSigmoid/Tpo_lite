@@ -1,0 +1,46 @@
+# TPO Lite
+
+Trade Promotion Optimisation, lite: **Post Event Analysis** (how each promotion performed against
+baseline) and **Recommendations** (an optimised promo calendar for the next planning year) for RGM leads.
+
+All figures in the app are illustrative sample data; `[BRACKETED]` text marks values still to be supplied.
+
+## Screens
+
+| Page | File |
+| --- | --- |
+| Sign in (region choice) | `index.html` |
+| Post Event Analysis · Performance | `pea-performance.html` |
+| Post Event Analysis · Promo calendar | `pea-calendar.html` |
+| Recommendations · Summary | `recommendations.html` |
+| Recommendations · Calendars | `rec-calendars.html` |
+| Recommendations · Plan breakdown | `rec-breakdown.html` |
+| Recommendations · Event detail | `rec-events.html` |
+| Recommendations · Constraints used | `rec-constraints.html` |
+
+## How it is built
+
+A static site with no build step and no runtime dependencies.
+
+- `assets/css/app.css` — shared tokens, app shell and table styles.
+- `assets/js/shell.js` — the shared top bar and section sidebar (nav lives in `NAV`).
+- `assets/js/view.js` — a ~200-line reactive template runtime. Each page keeps its markup in
+  `<template id="view">` and its logic in `assets/js/pages/<page>.js` as a `Page` class with
+  `state` and `renderVals()`; `setState()` re-renders by morphing the DOM in place.
+  Template syntax: `{{path}}` holes, `<template data-for="list" data-as="item">`,
+  `<template data-if="flag">`, and `data-on-click="{{handler}}"` (also `change`, `input`).
+
+## Develop
+
+```bash
+npm install
+npm start            # http://localhost:4173
+npm run lint         # JS syntax, broken links, template syntax
+npm test             # Playwright end-to-end tests (desktop + phone)
+npm run build        # assembles dist/ for deployment
+```
+
+## CI / CD
+
+`.github/workflows/ci-cd.yml` runs on every push and pull request: static checks, then the
+Playwright suite. On `main`, a passing run builds `dist/` and deploys it to **GitHub Pages**.

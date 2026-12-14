@@ -1,0 +1,18 @@
+{
+  "name": "tpo-lite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TPO Lite: Post Event Analysis and promo-calendar Recommendations for RGM leads.",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "lint": "node scripts/check.mjs",
+    "test": "playwright test --trace off"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

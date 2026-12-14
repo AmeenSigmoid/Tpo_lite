@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post Event Analysis · Performance · TPO Lite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/css/app.css">
+<style>
+.t th,.t td{border-bottom:1px solid #E6E8F0;padding:10px 12px;text-align:left}
+</style>
+</head>
+<body>
+<div id="app" data-page="pea-performance" data-status="Data refreshed: [DATE]"></div>
+<template id="view">
+<main style="max-width: 1376px; margin: 0 auto; padding: 28px 32px 48px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div>
+        <h1 style="margin: 0; font-size: 26px; font-weight: 700">Post Event Analysis</h1>
+        <p style="margin: 6px 0 0; font-size: 14px; color: #555A73">How each promotion performed against baseline: uplift, ROI and what to do next.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+        <div role="group" aria-label="Currency" style="display: flex; gap: 2px; padding: 3px; background: #FFFFFF; border: 1px solid #CDD0DD; border-radius: 10px">
+          <button type="button" aria-pressed="{{usdPressed}}" data-on-click="{{pickUsd}}" style="{{usdStyle}}">USD</button>
+          <button type="button" aria-pressed="{{localPressed}}" data-on-click="{{pickLocal}}" disabled="{{localDisabled}}" title="{{localTitle}}" style="{{localStyle}}">{{localLabel}}</button>
+        </div>
+        <a href="#events" style="font-size: 14px; font-weight: 600">Jump to event list</a>
+      </div>
+    </div>
+
+    <section aria-label="Filters" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #555A73">Region
+        <select style="min-width: 140px; height: 40px; padding: 0 10px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font-size: 14px"><option selected>APAC</option></select>
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #555A73">Market
+        <select value="{{market}}" data-on-change="{{pickMarket}}" style="min-width: 160px; height: 40px; padding: 0 10px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font-size: 14px"><option>All markets</option><option>Malaysia</option><option>Thailand</option><option>Philippines</option><option>Japan</option><option>India</option></select>
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #555A73">Retailer
+        <select style="min-width: 170px; height: 40px; padding: 0 10px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font-size: 14px"><option>All retailers</option><option>[RETAILER A]</option></select>
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #555A73">Brand
+        <select style="min-width: 170px; height: 40px; padding: 0 10px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font-size: 14px"><option>All brands</option><option>Listerine</option><option>Neutrogena</option><option>OGX</option><option>Stayfree</option><option>Huggies</option></select>
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #555A73">Period
+        <select style="min-width: 170px; height: 40px; padding: 0 10px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font-size: 14px"><option>Jan – Dec 2026</option><option>H1 2026</option><option>H2 2026</option></select>
+      </label>
+      <fieldset style="border: none; margin: 0; padding: 0; min-width: 0">
+        <legend style="padding: 0; margin-bottom: 4px; font-size: 12px; font-weight: 600; color: #555A73">Duration</legend>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: #555A73">
+          <input type="date" aria-label="Start date" value="2026-01-01" style="height: 40px; padding: 0 10px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font: inherit; font-size: 14px; box-sizing: border-box">
+          <span>to</span>
+          <input type="date" aria-label="End date" value="2026-12-31" style="height: 40px; padding: 0 10px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font: inherit; font-size: 14px; box-sizing: border-box">
+        </div>
+      </fieldset>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #555A73">PPG
+        <select style="min-width: 120px; height: 40px; padding: 0 10px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font-size: 14px"><option>All PPGs</option><option>PPG1</option><option>PPG2</option><option>PPG3</option><option>PPG4</option><option>PPG5</option></select>
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #555A73">Event ID
+        <select style="min-width: 120px; height: 40px; padding: 0 10px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font-size: 14px"><option>All events</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #555A73">Discount depth
+        <select style="min-width: 140px; height: 40px; padding: 0 10px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font-size: 14px"><option>All depths</option></select>
+      </label>
+      <button type="button" style="height: 40px; padding: 0 16px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Reset</button>
+    </section>
+
+    <section aria-label="Key metrics" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+      <div style="background: #EEF0FF; border: 1px solid #2E2EC9; border-radius: 12px; padding: 14px 16px"><div style="font-size: 13px; font-weight: 600; color: #555A73">KC ROI</div><div style="font-size: 28px; font-weight: 700; color: #2E2EC9; margin-top: 4px">5.9x</div></div>
+      <div style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 14px 16px"><div style="font-size: 13px; font-weight: 600; color: #555A73">Retailer margin (%)</div><div style="font-size: 28px; font-weight: 700; margin-top: 4px">22%</div></div>
+      <div style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 14px 16px"><div style="font-size: 13px; font-weight: 600; color: #555A73">iNTS</div><div style="font-size: 28px; font-weight: 700; margin-top: 4px">{{kpi.ints}}</div></div>
+      <div style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 14px 16px"><div style="font-size: 13px; font-weight: 600; color: #555A73">Incr. net profit</div><div style="font-size: 28px; font-weight: 700; margin-top: 4px">{{kpi.profit}}</div></div>
+      <div style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 14px 16px"><div style="font-size: 13px; font-weight: 600; color: #555A73">Promo investment</div><div style="font-size: 28px; font-weight: 700; margin-top: 4px">{{kpi.invest}}</div></div>
+      <div style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 14px 16px"><div style="font-size: 13px; font-weight: 600; color: #555A73">Volume uplift</div><div style="font-size: 28px; font-weight: 700; margin-top: 4px">+181%</div></div>
+    </section>
+
+    <section aria-label="Charts" style="display: flex; flex-wrap: wrap; gap: 12px">
+      <div style="flex: 2 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 700">Baseline and uplift by week</h2>
+          <div style="display: flex; gap: 14px; font-size: 12px; color: #555A73; flex-wrap: wrap">
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #3B3F55"></span>Base units</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #22A39A"></span>Incremental units</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 2px; background: #E8742A"></span>Avg selling price</span>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; height: 220px">
+          <div style="display: flex; flex-direction: column; justify-content: space-between; font-size: 11px; color: #555A73; text-align: right; width: 34px; padding-bottom: 2px"><span>1,600</span><span>1,200</span><span>800</span><span>400</span><span>0</span></div>
+          <div style="flex: 1; position: relative; border-left: 1px solid #D5D8E3; border-bottom: 1px solid #D5D8E3">
+            <div style="position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 2px; padding: 0 2px">
+              <template data-for="weeks" data-as="w">
+                <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%">
+                  <div style="{{w.incrStyle}}"></div>
+                  <div style="{{w.baseStyle}}"></div>
+                </div>
+              </template>
+            </div>
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible"><polyline points="{{aspPoints}}" fill="none" stroke="#E8742A" stroke-width="1.6" vector-effect="non-scaling-stroke"></polyline></svg>
+          </div>
+          <div style="display: flex; flex-direction: column; justify-content: space-between; font-size: 11px; color: #555A73; min-width: 30px; padding-bottom: 2px"><span>{{asp.t30}}</span><span>{{asp.t25}}</span><span>{{asp.t20}}</span><span>{{asp.t15}}</span><span>{{asp.t10}}</span></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 11px; color: #555A73; padding: 0 38px 0 44px"><span>Jan 26</span><span>Mar 26</span><span>May 26</span><span>Jul 26</span><span>Sep 26</span><span>Nov 26</span><span>Dec 26</span></div>
+      </div>
+
+      <div style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700">KC ROI by discount depth</h2>
+        <div style="display: flex; align-items: flex-end; gap: 8px; height: 220px; border-bottom: 1px solid #D5D8E3">
+          <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; height: 100%"><span style="font-size: 11px; font-weight: 600">16.6x</span><div style="width: 100%; height: 90%; background: #1F7A55; border-radius: 3px 3px 0 0"></div></div>
+          <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; height: 100%"><span style="font-size: 11px; font-weight: 600">13.6x</span><div style="width: 100%; height: 74%; background: #1F7A55; border-radius: 3px 3px 0 0"></div></div>
+          <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; height: 100%"><span style="font-size: 11px; font-weight: 600">8.5x</span><div style="width: 100%; height: 46%; background: #1F7A55; border-radius: 3px 3px 0 0"></div></div>
+          <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; height: 100%"><span style="font-size: 11px; font-weight: 600">5.3x</span><div style="width: 100%; height: 29%; background: #2E2EC9; border-radius: 3px 3px 0 0"></div></div>
+          <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; height: 100%"><span style="font-size: 11px; font-weight: 600">5.2x</span><div style="width: 100%; height: 28%; background: #2E2EC9; border-radius: 3px 3px 0 0"></div></div>
+          <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; height: 100%"><span style="font-size: 11px; font-weight: 600">3.7x</span><div style="width: 100%; height: 20%; background: #F28C3C; border-radius: 3px 3px 0 0"></div></div>
+          <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; height: 100%"><span style="font-size: 11px; font-weight: 600">3.4x</span><div style="width: 100%; height: 18%; background: #F28C3C; border-radius: 3px 3px 0 0"></div></div>
+          <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; height: 100%"><span style="font-size: 11px; font-weight: 600">2.8x</span><div style="width: 100%; height: 15%; background: #F28C3C; border-radius: 3px 3px 0 0"></div></div>
+        </div>
+        <div style="display: flex; gap: 8px; font-size: 11px; color: #555A73; text-align: center"><span style="flex: 1">35%</span><span style="flex: 1">30%</span><span style="flex: 1">15%</span><span style="flex: 1">40%</span><span style="flex: 1">45%</span><span style="flex: 1">20%</span><span style="flex: 1">50%</span><span style="flex: 1">25%</span></div>
+      </div>
+
+      <div style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700">Effectiveness matrix</h2>
+        <div style="display: flex; gap: 8px; height: 220px">
+          <div style="display: flex; flex-direction: column; justify-content: space-between; font-size: 11px; color: #555A73; text-align: right; width: 26px"><span>20x</span><span>15x</span><span>10x</span><span>5x</span><span>0x</span></div>
+          <div style="flex: 1; position: relative; border-left: 1px solid #D5D8E3; border-bottom: 1px solid #D5D8E3">
+            <div style="position: absolute; left: 72%; bottom: 83%; width: 34px; height: 34px; margin: 0 0 -17px -17px; border-radius: 50%; background: #1F7A55; opacity: 0.85"></div><span style="position: absolute; left: 80%; bottom: 81%; font-size: 11px">35%</span>
+            <div style="position: absolute; left: 92%; bottom: 68%; width: 24px; height: 24px; margin: 0 0 -12px -12px; border-radius: 50%; background: #1F7A55; opacity: 0.85"></div><span style="position: absolute; left: 82%; bottom: 58%; font-size: 11px">30%</span>
+            <div style="position: absolute; left: 78%; bottom: 42%; width: 12px; height: 12px; margin: 0 0 -6px -6px; border-radius: 50%; background: #1F7A55; opacity: 0.85"></div><span style="position: absolute; left: 82%; bottom: 40%; font-size: 11px">15%</span>
+            <div style="position: absolute; left: 20%; bottom: 26%; width: 54px; height: 54px; margin: 0 0 -27px -27px; border-radius: 50%; background: #2E2EC9; opacity: 0.8"></div><span style="position: absolute; left: 14%; bottom: 42%; font-size: 11px">40%</span>
+            <div style="position: absolute; left: 34%; bottom: 26%; width: 24px; height: 24px; margin: 0 0 -12px -12px; border-radius: 50%; background: #2E2EC9; opacity: 0.8"></div><span style="position: absolute; left: 39%; bottom: 30%; font-size: 11px">45%</span>
+            <div style="position: absolute; left: 12%; bottom: 17%; width: 30px; height: 30px; margin: 0 0 -15px -15px; border-radius: 50%; background: #F28C3C; opacity: 0.9"></div><span style="position: absolute; left: 3%; bottom: 4%; font-size: 11px">50%</span>
+            <div style="position: absolute; left: 36%; bottom: 18%; width: 14px; height: 14px; margin: 0 0 -7px -7px; border-radius: 50%; background: #F28C3C; opacity: 0.9"></div><span style="position: absolute; left: 40%; bottom: 17%; font-size: 11px">20%</span>
+            <div style="position: absolute; left: 38%; bottom: 14%; width: 14px; height: 14px; margin: 0 0 -7px -7px; border-radius: 50%; background: #F28C3C; opacity: 0.9"></div><span style="position: absolute; left: 30%; bottom: 4%; font-size: 11px">25%</span>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 11px; color: #555A73; padding-left: 34px"><span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span><span>50%</span></div>
+        <div style="font-size: 11px; color: #555A73; text-align: center">Retailer margin (%) vs KC ROI · bubble size = promo spend</div>
+      </div>
+    </section>
+
+    <section aria-label="Recommended actions" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px">
+      <div style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 14px 16px; display: flex; gap: 14px; align-items: center"><span style="flex: none; background: #1F7A55; color: #FFFFFF; font-size: 12px; font-weight: 700; padding: 7px 14px; border-radius: 999px; letter-spacing: 0.4px">EXPAND</span><span style="font-size: 14px; line-height: 1.4">30–35% off: 13.6–16.6x ROI, 34–38% retailer margin</span></div>
+      <div style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 14px 16px; display: flex; gap: 14px; align-items: center"><span style="flex: none; background: #2E2EC9; color: #FFFFFF; font-size: 12px; font-weight: 700; padding: 7px 14px; border-radius: 999px; letter-spacing: 0.4px">IMPROVE</span><span style="font-size: 14px; line-height: 1.4">40–45% off: about 5x ROI, 18–21% retailer margin; 66% of trade</span></div>
+      <div style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 14px 16px; display: flex; gap: 14px; align-items: center"><span style="flex: none; background: #F28C3C; color: #2A1405; font-size: 12px; font-weight: 700; padding: 7px 14px; border-radius: 999px; letter-spacing: 0.4px">STOP / REWORK</span><span style="font-size: 14px; line-height: 1.4">20%, 25%, 50% off: 2.8–3.7x ROI vs 5.9x plan average</span></div>
+    </section>
+
+    <section id="events" aria-label="Promotion events" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700">Promotion events</h2>
+        <span style="font-size: 13px; color: #555A73">Sorted by KC ROI · click a row to see its weekly decomposition</span>
+      </div>
+      <div style="overflow-x: auto">
+        <table class="t" style="width: 100%; min-width: 900px; font-size: 13px">
+          <thead><tr>
+            <th scope="col" style="width: 16%; background: #F5F6FA; font-weight: 600; color: #555A73">Product / SKU</th>
+            <th scope="col" style="width: 12%; background: #F5F6FA; font-weight: 600; color: #555A73">Retailer</th>
+            <th scope="col" style="width: 12%; background: #F5F6FA; font-weight: 600; color: #555A73">Weeks</th>
+            <th scope="col" style="width: 8%; background: #F5F6FA; font-weight: 600; color: #555A73; text-align: right">Discount</th>
+            <th scope="col" style="width: 10%; background: #F5F6FA; font-weight: 600; color: #555A73; text-align: right">Spend</th>
+            <th scope="col" style="width: 10%; background: #F5F6FA; font-weight: 600; color: #555A73; text-align: right">Incr. units</th>
+            <th scope="col" style="width: 9%; background: #F5F6FA; font-weight: 600; color: #555A73; text-align: right">KC ROI</th>
+            <th scope="col" style="width: 10%; background: #F5F6FA; font-weight: 600; color: #555A73; text-align: right">Retailer margin (%)</th>
+            <th scope="col" style="width: 13%; background: #F5F6FA; font-weight: 600; color: #555A73">Action</th>
+          </tr></thead>
+          <tbody>
+            <tr><th scope="row" style="font-weight: 500">Pain ES Cap 150</th><td>[RETAILER A]</td><td>16–17 Mar 26</td><td style="text-align: right">35%</td><td style="text-align: right">{{spend.r1}}</td><td style="text-align: right">2,140</td><td style="text-align: right; font-weight: 600">16.6x</td><td style="text-align: right">34%</td><td><span style="color: #1F7A55; font-weight: 600">Expand</span></td></tr>
+            <tr><th scope="row" style="font-weight: 500">Pain ES Cap 150</th><td>[RETAILER B]</td><td>04–05 May 26</td><td style="text-align: right">30%</td><td style="text-align: right">{{spend.r2}}</td><td style="text-align: right">1,860</td><td style="text-align: right; font-weight: 600">13.6x</td><td style="text-align: right">38%</td><td><span style="color: #1F7A55; font-weight: 600">Expand</span></td></tr>
+            <tr><th scope="row" style="font-weight: 500">Pain ES Cap 150</th><td>[RETAILER A]</td><td>13–15 Jul 26</td><td style="text-align: right">40%</td><td style="text-align: right">{{spend.r3}}</td><td style="text-align: right">3,020</td><td style="text-align: right; font-weight: 600">5.3x</td><td style="text-align: right">18%</td><td><span style="color: #2E2EC9; font-weight: 600">Improve</span></td></tr>
+            <tr><th scope="row" style="font-weight: 500">Pain ES Cap 150</th><td>[RETAILER C]</td><td>07–08 Sep 26</td><td style="text-align: right">45%</td><td style="text-align: right">{{spend.r4}}</td><td style="text-align: right">2,410</td><td style="text-align: right; font-weight: 600">5.2x</td><td style="text-align: right">21%</td><td><span style="color: #2E2EC9; font-weight: 600">Improve</span></td></tr>
+            <tr><th scope="row" style="font-weight: 500">Pain ES Cap 150</th><td>[RETAILER B]</td><td>02–03 Nov 26</td><td style="text-align: right">20%</td><td style="text-align: right">{{spend.r5}}</td><td style="text-align: right">520</td><td style="text-align: right; font-weight: 600">3.7x</td><td style="text-align: right">25%</td><td><span style="color: #B4531A; font-weight: 600">Stop / rework</span></td></tr>
+            <tr><th scope="row" style="font-weight: 500">Pain ES Cap 150</th><td>[RETAILER C]</td><td>30 Nov – 14 Dec 26</td><td style="text-align: right">50%</td><td style="text-align: right">{{spend.r6}}</td><td style="text-align: right">2,290</td><td style="text-align: right; font-weight: 600">3.4x</td><td style="text-align: right">12%</td><td><span style="color: #B4531A; font-weight: 600">Stop / rework</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin: 0; font-size: 12px; color: #555A73">All figures illustrative; local-currency values use illustrative exchange rates. Metrics are computed in the app from the baseline model's base and promo volumes (replacing the current Power BI layer).</p>
+    </section>
+  </main>
+</template>
+<script src="assets/js/view.js"></script>
+<script src="assets/js/shell.js"></script>
+<script src="assets/js/pages/pea-performance.js"></script>
+</body>
+</html>

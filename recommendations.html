@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recommendations · Summary · TPO Lite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/css/app.css">
+<style>
+.t tfoot td,.t tfoot th{border-top:2px solid #D5D8E3;border-bottom:none}
+</style>
+</head>
+<body>
+<div id="app" data-page="recommendations" data-status="Optimiser run: [DATE]"></div>
+<template id="view">
+<main style="max-width: 1376px; margin: 0 auto; padding: 24px 32px 48px; display: flex; flex-direction: column; gap: 18px">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div>
+        <h1 style="margin: 0; font-size: 26px; font-weight: 700">Recommendation summary</h1>
+        <p style="margin: 6px 0 0; font-size: 14px; color: #555A73">Retailer A · Malaysia · Jul 2027 – Jun 2028 · optimised plan vs the 2026 plan</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+        <div role="group" aria-label="Currency" style="display: flex; gap: 2px; padding: 3px; background: #FFFFFF; border: 1px solid #CDD0DD; border-radius: 10px">
+          <button type="button" aria-pressed="{{localOn}}" data-on-click="{{pickLocal}}" style="{{localStyle}}">Local (MYR)</button>
+          <button type="button" aria-pressed="{{usdOn}}" data-on-click="{{pickUsd}}" style="{{usdStyle}}">USD</button>
+        </div>
+        <button type="button" style="height: 42px; padding: 0 16px; border: none; border-radius: 8px; background: #2E2EC9; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>Download Excel</button>
+        <button type="button" style="height: 42px; padding: 0 16px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">CSV</button>
+      </div>
+    </div>
+
+    <section aria-label="Filters" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #555A73">Region<select style="min-width: 120px; height: 40px; padding: 0 10px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font: inherit; font-size: 14px"><option>APAC</option></select></label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #555A73">Market<select style="min-width: 140px; height: 40px; padding: 0 10px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font: inherit; font-size: 14px"><option>Malaysia</option><option>Thailand</option><option>Philippines</option><option>Japan</option><option>India</option></select></label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #555A73">Retailer<select style="min-width: 140px; height: 40px; padding: 0 10px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font: inherit; font-size: 14px"><option>Retailer A</option></select></label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #555A73">Brand<select style="min-width: 140px; height: 40px; padding: 0 10px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font: inherit; font-size: 14px"><option>All brands</option><option>Listerine</option><option>Neutrogena</option></select></label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #555A73">Period<select style="min-width: 150px; height: 40px; padding: 0 10px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font: inherit; font-size: 14px"><option>H2 27 + H1 28</option><option>H2 27</option><option>H1 28</option></select></label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #555A73">PPG<select style="min-width: 120px; height: 40px; padding: 0 10px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font: inherit; font-size: 14px"><option>All PPGs</option><option>PPG1</option><option>PPG2</option><option>PPG3</option><option>PPG4</option><option>PPG5</option><option>PPG6</option><option>PPG7</option><option>PPG8</option><option>PPG9</option><option>PPG10</option></select></label>
+    </section>
+
+    <section aria-label="Objective check" style="background: #E8F4EE; border: 1px solid #9CCFB6; border-radius: 12px; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+      <div style="font-size: 15px; font-weight: 700; color: #145C3F">Objective met: more sales for less trade spend</div>
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F7A55" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Trade spend ≤ 2026: <strong>{{h.tradeDelta}} (−8.6%)</strong></div>
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F7A55" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>iNTS ≥ 2026: <strong>{{h.intsDelta}} (+14.4%)</strong></div>
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F7A55" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>No event below 1x KC ROI (0 of 199)</div>
+    </section>
+
+    <section aria-label="Key metrics" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+      <div style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 14px 16px"><div style="font-size: 13px; font-weight: 600; color: #555A73">iNTS</div><div style="font-size: 26px; font-weight: 700; margin-top: 4px">{{h.intsNew}}</div><div style="font-size: 13px; margin-top: 4px; color: #555A73">from {{h.intsCur}} · <span style="color: #1F7A55; font-weight: 600">+14.4%</span></div></div>
+      <div style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 14px 16px"><div style="font-size: 13px; font-weight: 600; color: #555A73">Trade spend</div><div style="font-size: 26px; font-weight: 700; margin-top: 4px">{{h.tradeNew}}</div><div style="font-size: 13px; margin-top: 4px; color: #555A73">from {{h.tradeCur}} · <span style="color: #1F7A55; font-weight: 600">−8.6%</span></div></div>
+      <div style="background: #EEF0FF; border: 1px solid #2E2EC9; border-radius: 12px; padding: 14px 16px"><div style="font-size: 13px; font-weight: 600; color: #555A73">KC ROI (plan level)</div><div style="font-size: 26px; font-weight: 700; margin-top: 4px; color: #2E2EC9">7.9x</div><div style="font-size: 13px; margin-top: 4px; color: #555A73">from 5.8x · <span style="color: #1F7A55; font-weight: 600">+2.1x</span></div></div>
+      <div style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 14px 16px"><div style="font-size: 13px; font-weight: 600; color: #555A73">KC profit</div><div style="font-size: 26px; font-weight: 700; margin-top: 4px">{{h.profitNew}}</div><div style="font-size: 13px; margin-top: 4px; color: #555A73">from {{h.profitCur}} · <span style="color: #1F7A55; font-weight: 600">+16.4%</span></div></div>
+      <div style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 14px 16px"><div style="font-size: 13px; font-weight: 600; color: #555A73">Trade efficiency</div><div style="font-size: 26px; font-weight: 700; margin-top: 4px">12.7</div><div style="font-size: 13px; margin-top: 4px; color: #555A73">from 9.8 · incr. gross per trade unit</div></div>
+      <div style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 14px 16px"><div style="font-size: 13px; font-weight: 600; color: #555A73">Retailer margin (%)</div><div style="font-size: 26px; font-weight: 700; margin-top: 4px">25.3%</div><div style="font-size: 13px; margin-top: 4px; color: #555A73">from 24.1% · <span style="color: #1F7A55; font-weight: 600">+1.2 pts</span></div></div>
+      <div style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 14px 16px"><div style="font-size: 13px; font-weight: 600; color: #555A73">Promo events</div><div style="font-size: 26px; font-weight: 700; margin-top: 4px">199</div><div style="font-size: 13px; margin-top: 4px; color: #555A73">from 137 · 49 new, 52 removed</div></div>
+      <div style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 14px 16px"><div style="font-size: 13px; font-weight: 600; color: #555A73">Weeks on promo</div><div style="font-size: 26px; font-weight: 700; margin-top: 4px">320</div><div style="font-size: 13px; margin-top: 4px; color: #555A73">from 230 · 74 of 137 retimed (avg 1.6 wk)</div></div>
+    </section>
+
+    <section aria-label="Where the gain comes from" style="display: flex; flex-wrap: wrap; gap: 12px">
+      <div style="flex: 1 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+        <div>
+          <h2 style="margin: 0; font-size: 16px; font-weight: 700">iNTS bridge: 2026 plan to optimised plan</h2>
+          <p style="margin: 4px 0 0; font-size: 12px; color: #555A73">By each event's primary action · axis starts at {{h.axis0}}</p>
+        </div>
+        <div style="display: flex; gap: 8px">
+          <div style="position: relative; width: 58px; height: 260px; font-size: 11px; color: #555A73; text-align: right">
+            <span style="position: absolute; right: 0; bottom: 232px">{{h.axis3}}</span><span style="position: absolute; right: 0; bottom: 152px">{{h.axis2}}</span><span style="position: absolute; right: 0; bottom: 72px">{{h.axis1}}</span><span style="position: absolute; right: 0; bottom: -6px">{{h.axis0}}</span>
+          </div>
+          <div style="flex: 1; position: relative; height: 260px; border-bottom: 1px solid #B9BDCC">
+            <div style="position: absolute; left: 0; right: 0; bottom: 80px; border-top: 1px dashed #E3E5EE"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 160px; border-top: 1px dashed #E3E5EE"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 240px; border-top: 1px dashed #E3E5EE"></div>
+            <div style="position: absolute; inset: 0; display: flex; gap: 10px; padding: 0 6px">
+              <div style="flex: 1; position: relative"><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 50px; background: #3B3F55; border-radius: 3px 3px 0 0"></div><span style="position: absolute; left: 0; right: 0; bottom: 54px; text-align: center; font-size: 11px; font-weight: 700">{{w.cur}}</span></div>
+              <div style="flex: 1; position: relative"><div style="position: absolute; left: 0; right: 0; bottom: 50px; height: 99px; background: #2E2EC9; border-radius: 3px"></div><span style="position: absolute; left: 0; right: 0; bottom: 153px; text-align: center; font-size: 11px; font-weight: 700">{{w.deep}}</span></div>
+              <div style="flex: 1; position: relative"><div style="position: absolute; left: 0; right: 0; bottom: 149px; height: 56px; background: #1F7A55; border-radius: 3px"></div><span style="position: absolute; left: 0; right: 0; bottom: 209px; text-align: center; font-size: 11px; font-weight: 700">{{w.add}}</span></div>
+              <div style="flex: 1; position: relative"><div style="position: absolute; left: 0; right: 0; bottom: 205px; height: 18px; background: #F28C3C; border-radius: 3px"></div><span style="position: absolute; left: 0; right: 0; bottom: 227px; text-align: center; font-size: 11px; font-weight: 700">{{w.shallow}}</span></div>
+              <div style="flex: 1; position: relative"><div style="position: absolute; left: 0; right: 0; bottom: 223px; height: 3px; background: #7A5BC7; border-radius: 2px"></div><span style="position: absolute; left: 0; right: 0; bottom: 231px; text-align: center; font-size: 11px; font-weight: 700">{{w.dur}}</span></div>
+              <div style="flex: 1; position: relative"><div style="position: absolute; left: 0; right: 0; bottom: 225px; height: 3px; background: #22A39A; border-radius: 2px"></div><span style="position: absolute; left: 0; right: 0; bottom: 244px; text-align: center; font-size: 11px; font-weight: 700">{{w.move}}</span></div>
+              <div style="flex: 1; position: relative"><div style="position: absolute; left: 0; right: 0; bottom: 114px; height: 110px; background: #8A8FA8; border-radius: 3px"></div><span style="position: absolute; left: 0; right: 0; bottom: 98px; text-align: center; font-size: 11px; font-weight: 700">{{w.del}}</span></div>
+              <div style="flex: 1; position: relative"><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 115px; background: #14172B; border-radius: 3px 3px 0 0"></div><span style="position: absolute; left: 0; right: 0; bottom: 119px; text-align: center; font-size: 11px; font-weight: 700">{{w.opt}}</span></div>
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px; padding: 0 6px 0 72px; font-size: 11px; color: #555A73; text-align: center; line-height: 1.25">
+          <span style="flex: 1">2026 plan</span><span style="flex: 1">Deeper discount</span><span style="flex: 1">New promo weeks</span><span style="flex: 1">Shallower discount</span><span style="flex: 1">Longer duration</span><span style="flex: 1">Retimed</span><span style="flex: 1">Removed promos</span><span style="flex: 1; font-weight: 700; color: #14172B">Optimised</span>
+        </div>
+      </div>
+
+      <div style="flex: 1 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+        <div>
+          <h2 style="margin: 0; font-size: 16px; font-weight: 700">Growth drivers</h2>
+          <p style="margin: 4px 0 0; font-size: 12px; color: #555A73">Share is of the gross gain ({{h.gross}}) before removals net it down</p>
+        </div>
+        <div style="overflow-x: auto">
+          <table class="t" style="width: 100%; min-width: 500px; font-size: 13px">
+            <thead><tr>
+              <th scope="col" style="width: 28%; background: #F5F6FA; font-weight: 600; color: #555A73">Action</th>
+              <th scope="col" style="width: 10%; background: #F5F6FA; font-weight: 600; color: #555A73; text-align: right">Events</th>
+              <th scope="col" style="width: 17%; background: #F5F6FA; font-weight: 600; color: #555A73; text-align: right">iNTS Δ</th>
+              <th scope="col" style="width: 11%; background: #F5F6FA; font-weight: 600; color: #555A73; text-align: right">Share</th>
+              <th scope="col" style="width: 34%; background: #F5F6FA; font-weight: 600; color: #555A73">Lead PPG and move</th>
+            </tr></thead>
+            <tbody>
+              <tr><th scope="row" style="font-weight: 600"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #2E2EC9; flex: none"></span>Deeper discount</span></th><td style="text-align: right">43</td><td style="text-align: right; font-weight: 600">{{g.deep}}</td><td style="text-align: right">56.7%</td><td>PPG1: 31% → 40%, +12 days</td></tr>
+              <tr><th scope="row" style="font-weight: 600"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #1F7A55; flex: none"></span>New promo weeks</span></th><td style="text-align: right">49</td><td style="text-align: right; font-weight: 600">{{g.add}}</td><td style="text-align: right">32.1%</td><td>PPG2: 3 new events, {{g.addLead}}</td></tr>
+              <tr><th scope="row" style="font-weight: 600"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #F28C3C; flex: none"></span>Shallower discount</span></th><td style="text-align: right">86</td><td style="text-align: right; font-weight: 600">{{g.shallow}}</td><td style="text-align: right">10.5%</td><td>PPG2: 49% → 44%, +9 days</td></tr>
+              <tr><th scope="row" style="font-weight: 600"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #7A5BC7; flex: none"></span>Longer duration</span></th><td style="text-align: right">3</td><td style="text-align: right; font-weight: 600">{{g.dur}}</td><td style="text-align: right">0.6%</td><td>PPG7: +14 days</td></tr>
+              <tr><th scope="row" style="font-weight: 600"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #22A39A; flex: none"></span>Retimed</span></th><td style="text-align: right">3</td><td style="text-align: right; font-weight: 600">{{g.move}}</td><td style="text-align: right">0.2%</td><td>PPG4: moved 2 weeks later</td></tr>
+              <tr><th scope="row" style="font-weight: 600"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #8A8FA8; flex: none"></span>Removed promos</span></th><td style="text-align: right">52</td><td style="text-align: right; font-weight: 600; color: #A33B2B">{{g.del}}</td><td style="text-align: right">—</td><td>Frees {{g.delTrade}} trade; PPG3 largest</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row" style="font-weight: 700">Net change</th><td style="text-align: right">—</td><td style="text-align: right; font-weight: 700; color: #1F7A55">{{g.net}}</td><td style="text-align: right">—</td><td style="color: #555A73">Ties to the iNTS change in the bridge</td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Impact by PPG" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700">Impact by PPG</h2>
+        <span style="font-size: 12px; color: #555A73">iNTS change and where trade spend moves · sorted by iNTS change</span>
+      </div>
+      <div style="overflow-x: auto">
+        <div style="min-width: 860px; display: flex; flex-direction: column; gap: 2px">
+          <div style="display: grid; grid-template-columns: 200px minmax(0, 1fr) 100px minmax(0, 1fr) 90px; gap: 12px; font-size: 12px; font-weight: 600; color: #555A73; padding-bottom: 6px; border-bottom: 1px solid #E6E8F0">
+            <span>PPG</span><span style="text-align: center">iNTS change</span><span></span><span style="text-align: center">Trade spend change</span><span></span>
+          </div>
+          <template data-for="ppgs" data-as="p">
+            <div style="display: grid; grid-template-columns: 200px minmax(0, 1fr) 100px minmax(0, 1fr) 90px; gap: 12px; align-items: center; min-height: 32px; font-size: 13px; border-bottom: 1px solid #F0F1F6">
+              <span><strong>{{p.id}}</strong> <span style="color: #555A73">· {{p.brand}}</span></span>
+              <div style="display: flex; height: 14px"><div style="flex: 1; display: flex; justify-content: flex-end; border-right: 1px solid #B9BDCC"><div style="{{p.intsNeg}}"></div></div><div style="flex: 1; display: flex"><div style="{{p.intsPos}}"></div></div></div>
+              <span style="{{p.intsTextStyle}}">{{p.intsText}}</span>
+              <div style="display: flex; height: 14px"><div style="flex: 1; display: flex; justify-content: flex-end; border-right: 1px solid #B9BDCC"><div style="{{p.tradeNeg}}"></div></div><div style="flex: 1; display: flex"><div style="{{p.tradePos}}"></div></div></div>
+              <span style="text-align: right; color: #555A73">{{p.tradeText}}</span>
+            </div>
+          </template>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 12px; color: #555A73">
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #1F7A55"></span>iNTS gain</span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #C2452F"></span>iNTS loss</span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #A9B4E6"></span>Trade spend added / freed</span>
+      </div>
+    </section>
+
+    <section aria-label="Takeaways and watch-outs" style="display: flex; flex-wrap: wrap; gap: 12px">
+      <div style="flex: 3 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 16px 18px">
+        <h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 700">Key takeaways</h2>
+        <ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.45">
+          <li>Deeper discounts drive over half the gross gain ({{g.deep}}), led by PPG1 moving from 31% to 40% off and running 12 days longer.</li>
+          <li>Trade moves toward PPG1 ({{t.ppg1}}) and away from PPG2 ({{t.ppg2}}); PPG2 still adds the most iNTS ({{t.ppg2Ints}}) through deeper and new weeks.</li>
+          <li>Retained promotions go shallower and longer; 74 of 137 also shift start week, by 1.6 weeks on average.</li>
+          <li>52 weaker events are removed ({{g.del}} iNTS) and 49 new promo weeks are added, so weeks on promo rise from 230 to 320.</li>
+          <li>The gain is promo-driven: baseline volume is held, not re-forecast.</li>
+        </ol>
+      </div>
+      <div style="flex: 2 1 400px; min-width: 0; background: #FFF6EE; border: 1px solid #F3C9A6; border-radius: 12px; padding: 16px 18px">
+        <h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 700; color: #7A3410">Watch-outs</h2>
+        <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.45">
+          <li><strong>PPG4 loses {{t.ppg4}} iNTS.</strong> Depth cut from 40% to 25% and 7 events removed; review before sign-off.</li>
+          <li><strong>Profit trade-off:</strong> 1 recommendation (PPG4) raises iNTS but lowers KC profit slightly.</li>
+          <li><strong>Concentration:</strong> PPG2, PPG1 and PPG7 carry 70% of the gross gain; the single largest event is 11% of it.</li>
+          <li><strong>Frequency cap binding:</strong> all 10 PPGs reach the 32-week limit.</li>
+          <li><strong>Attribution:</strong> each event's gain is credited to its main action; 72% of deeper-discount events also changed duration.</li>
+        </ul>
+      </div>
+    </section>
+    <p style="margin: 0; font-size: 12px; color: #555A73">Illustrative figures. USD values use an illustrative rate of 4.4 MYR per USD. KC ROI = incremental net profit ÷ gross trade spend, computed on plan totals.</p>
+  </main>
+</template>
+<script src="assets/js/view.js"></script>
+<script src="assets/js/shell.js"></script>
+<script src="assets/js/pages/recommendations.js"></script>
+</body>
+</html>

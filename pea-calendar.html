@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post Event Analysis · Promo calendar · TPO Lite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="app" data-page="pea-calendar" data-status="Data refreshed: [DATE]"></div>
+<template id="view">
+<main style="max-width: 1376px; margin: 0 auto; padding: 24px 32px 48px; display: flex; flex-direction: column; gap: 18px">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div>
+        <h1 style="margin: 0; font-size: 26px; font-weight: 700">Promo calendar</h1>
+        <p style="margin: 6px 0 0; font-size: 14px; color: #555A73">Retailer A · Malaysia · Jan – Dec 2026 · promotions that ran, week by week</p>
+      </div>
+      <button type="button" style="height: 42px; padding: 0 16px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>Download Excel</button>
+    </div>
+
+    <section aria-label="Filters" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #555A73">Region<select style="min-width: 120px; height: 40px; padding: 0 10px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font: inherit; font-size: 14px"><option>APAC</option></select></label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #555A73">Market<select style="min-width: 140px; height: 40px; padding: 0 10px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font: inherit; font-size: 14px"><option>Malaysia</option><option>Thailand</option><option>Philippines</option><option>Japan</option><option>India</option></select></label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #555A73">Retailer<select style="min-width: 140px; height: 40px; padding: 0 10px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font: inherit; font-size: 14px"><option>Retailer A</option></select></label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #555A73">Brand<select style="min-width: 140px; height: 40px; padding: 0 10px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font: inherit; font-size: 14px"><option>All brands</option><option>Listerine</option><option>Neutrogena</option><option>OGX</option><option>Stayfree</option><option>Huggies</option></select></label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #555A73">Period<select style="min-width: 150px; height: 40px; padding: 0 10px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font: inherit; font-size: 14px"><option>Jan – Dec 2026</option><option>H1 2026</option><option>H2 2026</option></select></label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #555A73">PPG<select style="min-width: 120px; height: 40px; padding: 0 10px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font: inherit; font-size: 14px"><option>All PPGs</option><option>PPG1</option><option>PPG2</option><option>PPG3</option><option>PPG4</option><option>PPG5</option></select></label>
+    </section>
+
+    <section aria-label="Calendar" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700">2026 promotions by week</h2>
+        <span style="font-size: 12px; color: #555A73">Hover a week for its event ID, discount and KC ROI</span>
+      </div>
+      <div style="overflow-x: auto">
+        <div style="min-width: 1000px; display: flex; flex-direction: column">
+          <div style="display: flex; align-items: center; padding-bottom: 6px">
+            <div style="width: 190px; flex: none"></div>
+            <div style="flex: 1; display: grid; grid-template-columns: repeat(52, minmax(0, 1fr)); font-size: 12px; font-weight: 600; color: #555A73">
+              <template data-for="months" data-as="m"><div style="{{m.style}}">{{m.label}}</div></template>
+            </div>
+            <div style="width: 84px; flex: none; text-align: right; font-size: 12px; font-weight: 600; color: #555A73">Promo wks</div>
+          </div>
+          <template data-for="rows" data-as="p">
+            <div style="display: flex; align-items: center; border-top: 1px solid #EEF0F5; padding: 7px 0">
+              <div style="width: 190px; flex: none; display: flex; align-items: center; gap: 8px">
+                <div style="flex: 1; line-height: 1.2"><div style="font-size: 14px; font-weight: 700">{{p.id}}</div><div style="font-size: 11px; color: #555A73">{{p.brand}}</div></div>
+                <span style="font-size: 11px; color: #555A73; padding-right: 10px">Current</span>
+              </div>
+              <div style="flex: 1; display: grid; grid-template-columns: repeat(52, minmax(0, 1fr)); height: 16px">
+                <template data-for="p.cells" data-as="c"><div title="{{c.tip}}" style="{{c.band}}"><div style="{{c.fill}}"></div></div></template>
+              </div>
+              <div style="width: 84px; flex: none; text-align: right; font-size: 13px; font-weight: 700">{{p.wk}}</div>
+            </div>
+          </template>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 12px; color: #14172B; padding-top: 8px; border-top: 1px solid #EEF0F5">
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 20px; height: 11px; border-radius: 2px; background: #A9B4E6"></span>Promotion week (2026 plan)</span>
+        <span style="color: #555A73">230 promo weeks across 137 events</span>
+      </div>
+    </section>
+    <p style="margin: 0; font-size: 12px; color: #555A73">Illustrative. This is the calendar shown as "Current" on the Recommendations calendars.</p>
+  </main>
+</template>
+<script src="assets/js/view.js"></script>
+<script src="assets/js/shell.js"></script>
+<script src="assets/js/pages/pea-calendar.js"></script>
+</body>
+</html>

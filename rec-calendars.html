@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recommendations · Calendars · TPO Lite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/css/app.css">
+<style>
+.t tfoot td,.t tfoot th{border-top:2px solid #D5D8E3;border-bottom:none;font-weight:700}
+</style>
+</head>
+<body>
+<div id="app" data-page="rec-calendars" data-status="Optimiser run: [DATE]"></div>
+<template id="view">
+<main style="max-width: 1376px; margin: 0 auto; padding: 24px 32px 48px; display: flex; flex-direction: column; gap: 18px">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div>
+        <h1 style="margin: 0; font-size: 26px; font-weight: 700">Promo calendars</h1>
+        <p style="margin: 6px 0 0; font-size: 14px; color: #555A73">Retailer A · Malaysia · Jul 2027 – Jun 2028 · current plan and optimised plan, week by week</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+        <div role="group" aria-label="Currency" style="display: flex; gap: 2px; padding: 3px; background: #FFFFFF; border: 1px solid #CDD0DD; border-radius: 10px">
+          <button type="button" aria-pressed="{{localOn}}" data-on-click="{{pickLocal}}" style="{{localStyle}}">Local (MYR)</button>
+          <button type="button" aria-pressed="{{usdOn}}" data-on-click="{{pickUsd}}" style="{{usdStyle}}">USD</button>
+        </div>
+        <button type="button" style="height: 42px; padding: 0 16px; border: none; border-radius: 8px; background: #2E2EC9; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>Download Excel</button>
+        <button type="button" style="height: 42px; padding: 0 16px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">CSV</button>
+      </div>
+    </div>
+
+    <section aria-label="Filters" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #555A73">Region<select style="min-width: 120px; height: 40px; padding: 0 10px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font: inherit; font-size: 14px"><option>APAC</option></select></label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #555A73">Market<select style="min-width: 140px; height: 40px; padding: 0 10px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font: inherit; font-size: 14px"><option>Malaysia</option><option>Thailand</option><option>Philippines</option><option>Japan</option><option>India</option></select></label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #555A73">Retailer<select style="min-width: 140px; height: 40px; padding: 0 10px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font: inherit; font-size: 14px"><option>Retailer A</option></select></label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #555A73">Brand<select style="min-width: 140px; height: 40px; padding: 0 10px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font: inherit; font-size: 14px"><option>All brands</option><option>Listerine</option><option>Neutrogena</option></select></label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #555A73">PPG<select style="min-width: 120px; height: 40px; padding: 0 10px; border: 1px solid #CDD0DD; border-radius: 8px; background: #FFFFFF; color: #14172B; font: inherit; font-size: 14px"><option>All PPGs</option><option>PPG1</option><option>PPG2</option><option>PPG3</option><option>PPG4</option><option>PPG5</option></select></label>
+      <div style="margin-left: auto; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12px; font-weight: 600; color: #555A73">View</span>
+        <div role="group" aria-label="Calendar view" style="display: flex; gap: 2px; padding: 3px; background: #F5F6FA; border: 1px solid #CDD0DD; border-radius: 10px">
+          <button type="button" aria-pressed="{{v.compareOn}}" data-on-click="{{v.pickCompare}}" style="{{v.compareStyle}}">Compare</button>
+          <button type="button" aria-pressed="{{v.currentOn}}" data-on-click="{{v.pickCurrent}}" style="{{v.currentStyle}}">Current</button>
+          <button type="button" aria-pressed="{{v.optOn}}" data-on-click="{{v.pickOpt}}" style="{{v.optStyle}}">Optimised</button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Calendar" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700">{{v.title}}</h2>
+        <span style="font-size: 12px; color: #555A73">Hover a week for its discount and change · removed promotions are left blank in the optimised row</span>
+      </div>
+      <div style="overflow-x: auto">
+        <div style="min-width: 1000px; display: flex; flex-direction: column">
+          <div style="display: flex; align-items: center; padding-bottom: 6px">
+            <div style="width: 190px; flex: none"></div>
+            <div style="flex: 1; display: grid; grid-template-columns: repeat(52, minmax(0, 1fr)); font-size: 12px; font-weight: 600; color: #555A73">
+              <template data-for="months" data-as="m"><div style="{{m.style}}">{{m.label}}</div></template>
+            </div>
+            <div style="width: 84px; flex: none; text-align: right; font-size: 12px; font-weight: 600; color: #555A73">Promo wks</div>
+          </div>
+          <template data-for="rows" data-as="p">
+            <div style="display: flex; align-items: center; border-top: 1px solid #EEF0F5; padding: 7px 0">
+              <div style="width: 190px; flex: none; display: flex; align-items: center; gap: 8px">
+                <div style="flex: 1; line-height: 1.2"><div style="font-size: 14px; font-weight: 700">{{p.id}}</div><div style="font-size: 11px; color: #555A73">{{p.brand}}</div></div>
+                <div style="display: flex; flex-direction: column; gap: 4px; font-size: 11px; text-align: right; padding-right: 10px">
+                  <template data-if="p.showCur"><span style="color: #555A73; line-height: 16px">Current</span></template>
+                  <template data-if="p.showOpt"><span style="font-weight: 700; line-height: 16px">Optimised</span></template>
+                </div>
+              </div>
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 4px">
+                <template data-if="p.showCur">
+                  <div style="display: grid; grid-template-columns: repeat(52, minmax(0, 1fr)); height: 16px">
+                    <template data-for="p.current" data-as="c"><div title="{{c.tip}}" style="{{c.band}}"><div style="{{c.fill}}"></div></div></template>
+                  </div>
+                </template>
+                <template data-if="p.showOpt">
+                  <div style="display: grid; grid-template-columns: repeat(52, minmax(0, 1fr)); height: 16px">
+                    <template data-for="p.optimised" data-as="c"><div title="{{c.tip}}" style="{{c.band}}"><div style="{{c.fill}}"></div></div></template>
+                  </div>
+                </template>
+              </div>
+              <div style="width: 84px; flex: none; text-align: right; font-size: 13px"><span style="color: #555A73">{{p.wkCur}}</span> → <strong>{{p.wkNew}}</strong></div>
+            </div>
+          </template>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 12px; color: #14172B; padding-top: 8px; border-top: 1px solid #EEF0F5">
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 20px; height: 11px; border-radius: 2px; background: #A9B4E6"></span>Current plan</span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 20px; height: 11px; border-radius: 2px; background: #2E2EC9"></span>Deeper discount</span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 20px; height: 11px; border-radius: 2px; background: #F28C3C"></span>Shallower discount</span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 20px; height: 11px; border-radius: 2px; background: #1F7A55"></span>New promo week</span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 20px; height: 11px; border-radius: 2px; background: #7A5BC7"></span>Longer duration</span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 20px; height: 11px; border-radius: 2px; background: #22A39A"></span>Retimed</span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 20px; height: 11px; border-radius: 2px; background: #C9CDDB"></span>Unchanged</span>
+        <span style="color: #555A73">Weekly limit: 32 promo weeks per PPG</span>
+      </div>
+    </section>
+
+    <section aria-label="Calendar compare" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700">Calendar compare by PPG</h2>
+        <span style="font-size: 12px; color: #555A73">Current → optimised · full period</span>
+      </div>
+      <div style="overflow-x: auto">
+        <table class="t" style="width: 100%; min-width: 1000px; font-size: 13px">
+          <thead><tr>
+            <th scope="col" style="width: 7%; background: #F5F6FA; font-weight: 600; color: #555A73">PPG</th>
+            <th scope="col" style="width: 9%; background: #F5F6FA; font-weight: 600; color: #555A73">Brand</th>
+            <th scope="col" style="width: 7%; background: #F5F6FA; font-weight: 600; color: #555A73; text-align: right">Events</th>
+            <th scope="col" style="width: 8%; background: #F5F6FA; font-weight: 600; color: #555A73; text-align: right">Promo wks</th>
+            <th scope="col" style="width: 15%; background: #F5F6FA; font-weight: 600; color: #555A73; text-align: right">Trade spend</th>
+            <th scope="col" style="width: 15%; background: #F5F6FA; font-weight: 600; color: #555A73; text-align: right">iNTS</th>
+            <th scope="col" style="width: 10%; background: #F5F6FA; font-weight: 600; color: #555A73; text-align: right">iNTS Δ</th>
+            <th scope="col" style="width: 10%; background: #F5F6FA; font-weight: 600; color: #555A73; text-align: right">KC profit Δ</th>
+            <th scope="col" style="width: 9%; background: #F5F6FA; font-weight: 600; color: #555A73; text-align: right">KC ROI</th>
+            <th scope="col" style="width: 10%; background: #F5F6FA; font-weight: 600; color: #555A73; text-align: right">Retailer margin</th>
+          </tr></thead>
+          <tbody>
+            <tr><th scope="row">PPG1</th><td>Listerine</td><td style="text-align: right">18 → 22</td><td style="text-align: right">29 → 32</td><td style="text-align: right">{{r.p1.trade}}</td><td style="text-align: right">{{r.p1.ints}}</td><td style="text-align: right; font-weight: 600; color: #1F7A55">{{r.p1.d}}</td><td style="text-align: right">{{r.p1.pr}}</td><td style="text-align: right">6.1x → 8.4x</td><td style="text-align: right">24% → 26%</td></tr>
+            <tr><th scope="row">PPG2</th><td>Listerine</td><td style="text-align: right">12 → 17</td><td style="text-align: right">23 → 32</td><td style="text-align: right">{{r.p2.trade}}</td><td style="text-align: right">{{r.p2.ints}}</td><td style="text-align: right; font-weight: 600; color: #1F7A55">{{r.p2.d}}</td><td style="text-align: right">{{r.p2.pr}}</td><td style="text-align: right">5.2x → 9.6x</td><td style="text-align: right">22% → 24%</td></tr>
+            <tr><th scope="row">PPG3</th><td>Listerine</td><td style="text-align: right">17 → 20</td><td style="text-align: right">28 → 32</td><td style="text-align: right">{{r.p3.trade}}</td><td style="text-align: right">{{r.p3.ints}}</td><td style="text-align: right; font-weight: 600; color: #1F7A55">{{r.p3.d}}</td><td style="text-align: right">{{r.p3.pr}}</td><td style="text-align: right">5.6x → 7.2x</td><td style="text-align: right">25% → 26%</td></tr>
+            <tr><th scope="row">PPG4</th><td>Listerine</td><td style="text-align: right">18 → 14</td><td style="text-align: right">30 → 32</td><td style="text-align: right">{{r.p4.trade}}</td><td style="text-align: right">{{r.p4.ints}}</td><td style="text-align: right; font-weight: 600; color: #A33B2B">{{r.p4.d}}</td><td style="text-align: right; color: #A33B2B">{{r.p4.pr}}</td><td style="text-align: right">4.9x → 3.8x</td><td style="text-align: right">23% → 22%</td></tr>
+            <tr><th scope="row">PPG5</th><td>Listerine</td><td style="text-align: right">17 → 21</td><td style="text-align: right">29 → 32</td><td style="text-align: right">{{r.p5.trade}}</td><td style="text-align: right">{{r.p5.ints}}</td><td style="text-align: right; font-weight: 600; color: #1F7A55">{{r.p5.d}}</td><td style="text-align: right">{{r.p5.pr}}</td><td style="text-align: right">6.0x → 8.1x</td><td style="text-align: right">24% → 25%</td></tr>
+            <tr><th scope="row">PPG6</th><td>Listerine</td><td style="text-align: right">18 → 20</td><td style="text-align: right">31 → 32</td><td style="text-align: right">{{r.p6.trade}}</td><td style="text-align: right">{{r.p6.ints}}</td><td style="text-align: right; font-weight: 600; color: #1F7A55">{{r.p6.d}}</td><td style="text-align: right">{{r.p6.pr}}</td><td style="text-align: right">5.9x → 7.0x</td><td style="text-align: right">26% → 27%</td></tr>
+            <tr><th scope="row">PPG7</th><td>Listerine</td><td style="text-align: right">7 → 22</td><td style="text-align: right">12 → 32</td><td style="text-align: right">{{r.p7.trade}}</td><td style="text-align: right">{{r.p7.ints}}</td><td style="text-align: right; font-weight: 600; color: #1F7A55">{{r.p7.d}}</td><td style="text-align: right">{{r.p7.pr}}</td><td style="text-align: right">7.4x → 10.2x</td><td style="text-align: right">27% → 28%</td></tr>
+            <tr><th scope="row">PPG8</th><td>Listerine</td><td style="text-align: right">6 → 22</td><td style="text-align: right">10 → 32</td><td style="text-align: right">{{r.p8.trade}}</td><td style="text-align: right">{{r.p8.ints}}</td><td style="text-align: right; font-weight: 600; color: #1F7A55">{{r.p8.d}}</td><td style="text-align: right">{{r.p8.pr}}</td><td style="text-align: right">6.8x → 9.1x</td><td style="text-align: right">26% → 27%</td></tr>
+            <tr><th scope="row">PPG9</th><td>Listerine</td><td style="text-align: right">5 → 21</td><td style="text-align: right">9 → 32</td><td style="text-align: right">{{r.p9.trade}}</td><td style="text-align: right">{{r.p9.ints}}</td><td style="text-align: right; font-weight: 600; color: #1F7A55">{{r.p9.d}}</td><td style="text-align: right">{{r.p9.pr}}</td><td style="text-align: right">6.5x → 9.4x</td><td style="text-align: right">25% → 27%</td></tr>
+            <tr><th scope="row">PPG10</th><td>Neutrogena</td><td style="text-align: right">19 → 20</td><td style="text-align: right">29 → 32</td><td style="text-align: right">{{r.p10.trade}}</td><td style="text-align: right">{{r.p10.ints}}</td><td style="text-align: right; font-weight: 600; color: #1F7A55">{{r.p10.d}}</td><td style="text-align: right">{{r.p10.pr}}</td><td style="text-align: right">6.2x → 7.9x</td><td style="text-align: right">24% → 25%</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Total</th><td>—</td><td style="text-align: right">137 → 199</td><td style="text-align: right">230 → 320</td><td style="text-align: right">{{r.tot.trade}}</td><td style="text-align: right">{{r.tot.ints}}</td><td style="text-align: right; color: #1F7A55">{{r.tot.d}}</td><td style="text-align: right">{{r.tot.pr}}</td><td style="text-align: right">5.8x → 7.9x</td><td style="text-align: right">24.1% → 25.3%</td></tr></tfoot>
+        </table>
+      </div>
+      <p style="margin: 0; font-size: 12px; color: #555A73">Illustrative figures. KC ROI per PPG is computed on that PPG's totals, not as an average of its events.</p>
+    </section>
+  </main>
+</template>
+<script src="assets/js/view.js"></script>
+<script src="assets/js/shell.js"></script>
+<script src="assets/js/pages/rec-calendars.js"></script>
+</body>
+</html>
