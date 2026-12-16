@@ -5,7 +5,17 @@ baseline) and **Recommendations** (an optimised promo calendar for the next plan
 
 All figures in the app are illustrative sample data; `[BRACKETED]` text marks values still to be supplied.
 
-## Screens
+## Versions
+
+The site carries two versions of the app, with a **Version 1 | Version 2** toggle at the top of every
+screen (`assets/js/version-switch.js`). Switching keeps you on the matching screen where one exists.
+
+- **Version 1**: the multi-page app at the site root (screens below).
+- **Version 2**: the Kenvue-styled single-page app in `v2/index.html` (hash routes such as
+  `v2/#Main`, `v2/#RecEvents`). It is kept exactly as supplied, plus the toggle's script tag.
+  It has no "Constraints used" screen, so that page's toggle opens the v2 Recommendations summary.
+
+## Screens (version 1)
 
 | Page | File |
 | --- | --- |
